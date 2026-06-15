@@ -1,0 +1,47 @@
+Algorithm Sentence_Statistics
+
+Variables:
+    ch : character
+    len, words, vowels : integer
+
+Begin
+
+    len := 0
+    words := 0
+    vowels := 0
+
+    Read(ch)
+
+    WHILE (ch ≠ '.') DO
+
+        len ← len + 1
+
+        // Count vowels
+        IF (ch = 'a' OR ch = 'e' OR ch = 'i' OR
+            ch = 'o' OR ch = 'u' OR
+            ch = 'A' OR ch = 'E' OR
+            ch = 'I' OR ch = 'O' OR ch = 'U') THEN
+
+                vowels ← vowels + 1
+        END_IF
+
+        // Count spaces (word separators)
+        IF (ch = ' ') THEN
+            words ← words + 1
+        END_IF
+
+        Read(ch)
+
+    END_WHILE
+
+    // Count the period in length
+    len ← len + 1
+
+    // Number of words = spaces + 1
+    words ← words + 1
+
+    Write("Length = ", len)
+    Write("Words = ", words)
+    Write("Vowels = ", vowels)
+
+End
